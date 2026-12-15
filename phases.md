@@ -25,7 +25,9 @@ Hard limit: done in 2 days (15–16 Dec 2026). Hackathon deadline 23 Dec, 1:30 A
 
 - [x] README with problem, architecture, install steps (screenshots pending)
 - [x] Video script (docs/demo-script.md) and Devpost text draft (docs/devpost-submission.md)
-- [ ] Deploy to production env + share link; push repo to GitHub (on request)
+- [x] Production env deployed and installed on the demo site (dev removed there)
+- [x] Upgrade: new-issue warning comments + project Decision Ledger page (17 tests; live check pending)
+- [ ] Share link for judges (developer console: enable distribution); push repo to GitHub (on request)
 - [ ] Record video, upload to YouTube, submit on Devpost; README screenshots
 - Success: submission complete before the deadline
 
