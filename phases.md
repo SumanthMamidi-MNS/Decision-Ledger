@@ -15,7 +15,8 @@ Hard limit: done in 2 days (15–16 Dec 2026). Hackathon deadline 23 Dec, 1:30 A
 
 - [x] `forge login`, `forge register`, `forge deploy`, `forge install` on dev site
 - [x] Seed demo project DL (11 issues); live scan found 6 decisions; fake quote rejected in panel
-- [ ] Test Rovo agent in chat; test stale badge by editing a source comment
+- [x] Demo site one-atlas-locs.atlassian.net (Rovo, expires 2027-03-15): seeded, scan works, Rovo agent answered DL-9 vs DL-2 conflict with exact quotes
+- [ ] Test stale badge live (edit DL-3 comment); test MCP endpoint from an external client
 - [ ] Add app.rovo metadata required for rovo:mcp apps from 5 Jan 2027 (confirm schema with forge lint)
 - Success: panel shows verified decisions; agent answers with quotes; a fake
   quote is rejected
@@ -23,7 +24,9 @@ Hard limit: done in 2 days (15–16 Dec 2026). Hackathon deadline 23 Dec, 1:30 A
 ## Phase 3 — Ship (day 2)
 
 - [x] README with problem, architecture, install steps (screenshots pending)
-- [ ] Demo video (< 5 min, YouTube), Devpost submission, share link
+- [x] Video script (docs/demo-script.md) and Devpost text draft (docs/devpost-submission.md)
+- [ ] Deploy to production env + share link; push repo to GitHub (on request)
+- [ ] Record video, upload to YouTube, submit on Devpost; README screenshots
 - Success: submission complete before the deadline
 
 ## Later (not in scope)
