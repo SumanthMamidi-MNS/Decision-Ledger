@@ -44,8 +44,9 @@ modules:
       function: action-search
       actionVerb: GET
       description: >
-        Search the team's recorded decisions by topic. Returns each matching decision
-        with its exact quote, source issue, date and verification status.
+        Search the team's recorded decisions by topic. Returns each matching
+        decision with its exact quote, source issue, date and verification
+        status.
       inputs:
         query:
           title: Topic
@@ -57,9 +58,9 @@ modules:
       function: action-check
       actionVerb: GET
       description: >
-        Given a Jira issue key, returns the issue's summary and description plus the
-        recorded decisions most related to it, with verification status, so you can
-        judge whether the issue contradicts something already decided.
+        Given a Jira issue key, returns the issue's summary and description plus
+        the recorded decisions most related to it, with verification status, so
+        you can judge whether the issue contradicts something already decided.
       inputs:
         issueKey:
           title: Issue key
@@ -71,8 +72,8 @@ modules:
       function: action-record
       actionVerb: CREATE
       description: >
-        Records a decision. The quote must be copied exactly from the given issue's
-        description or one of its comments, otherwise it is rejected.
+        Records a decision. The quote must be copied exactly from the given
+        issue's description or one of its comments, otherwise it is rejected.
       inputs:
         issueKey:
           title: Issue key
@@ -89,8 +90,8 @@ modules:
       function: action-scan
       actionVerb: CREATE
       description: >
-        Scans recent issues in a Jira project for decision statements in descriptions
-        and comments and records them with verified quotes.
+        Scans recent issues in a Jira project for decision statements in
+        descriptions and comments and records them with verified quotes.
       inputs:
         projectKey:
           title: Project key
@@ -129,4 +130,4 @@ permissions:
 app:
   runtime:
     name: nodejs24.x
-  id: ari:cloud:ecosystem::app/REPLACE-WITH-forge-register
+  id: ari:cloud:ecosystem::app/9ac1a06a-2113-4ff8-a6f7-6bbc3c9ea3ec
