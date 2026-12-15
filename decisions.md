@@ -8,3 +8,4 @@
 - 2026-12-15: Pinned Forge CLI 14.2.0, the newest that supports the installed Node 24.14 (CLI 15+ needs Node 24.22+).
 - 2026-12-15: Deferred the app.rovo manifest block (needed for rovo:mcp from 5 Jan 2027): Forge CLI 14.2 rejects it; add it after upgrading Node to 24.22+ and the CLI to 16.x.
 - 2026-12-15: React pinned to 18.x because @forge/react 12 bundles react-reconciler 0.29, which does not support React 19 (panel hung on load).
+- 2026-12-15: Moved testing and demo to a Forge demo site (one-atlas-locs.atlassian.net, expires 2027-03-15) because free developer sites cannot enable Rovo.
