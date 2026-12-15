@@ -1,0 +1,132 @@
+modules:
+  jira:issuePanel:
+    - key: decision-ledger-panel
+      resource: panel
+      resolver:
+        function: resolver
+      render: native
+      title: Decision Ledger
+      icon: https://developer.atlassian.com/platform/forge/images/icons/issue-panel-icon.svg
+
+  rovo:agent:
+    - key: decision-ledger-agent
+      name: Decision Ledger
+      description: Finds what your team already decided, with verified quotes from Jira.
+      prompt: |
+        You are Decision Ledger. You help teams avoid re-opening questions they have
+        already settled.
+
+        Rules you must follow:
+        - Only state a past decision if an action returned it with status "verified".
+          Quote it exactly, then give the issue key and link.
+        - If a decision is "stale" or "missing", say its source changed or was deleted
+          and that it should be re-confirmed. Never present it as current.
+        - If no verified decision matches, say so plainly. Do not guess.
+        - When asked whether an issue conflicts with past decisions, call
+          check-issue-against-decisions, then explain for each related decision whether
+          the issue agrees with it, contradicts it, or is unrelated, quoting both sides.
+        - To record a new decision, call record-decision with the exact sentence copied
+          from the issue description or comment. Paraphrases are rejected by design;
+          if rejected, show the user the reason.
+      conversationStarters:
+        - What have we already decided about authentication?
+        - Does this issue conflict with any past decisions?
+        - Scan this project for decisions
+      actions:
+        - search-decisions
+        - check-issue-against-decisions
+        - record-decision
+        - scan-project-decisions
+
+  action:
+    - key: search-decisions
+      name: Search decisions
+      function: action-search
+      actionVerb: GET
+      description: >
+        Search the team's recorded decisions by topic. Returns each matching decision
+        with its exact quote, source issue, date and verification status.
+      inputs:
+        query:
+          title: Topic
+          type: string
+          required: true
+          description: Words describing the topic, e.g. "database choice" or "login".
+    - key: check-issue-against-decisions
+      name: Check issue against decisions
+      function: action-check
+      actionVerb: GET
+      description: >
+        Given a Jira issue key, returns the issue's summary and description plus the
+        recorded decisions most related to it, with verification status, so you can
+        judge whether the issue contradicts something already decided.
+      inputs:
+        issueKey:
+          title: Issue key
+          type: string
+          required: true
+          description: The Jira issue key, e.g. "DL-12".
+    - key: record-decision
+      name: Record decision
+      function: action-record
+      actionVerb: CREATE
+      description: >
+        Records a decision. The quote must be copied exactly from the given issue's
+        description or one of its comments, otherwise it is rejected.
+      inputs:
+        issueKey:
+          title: Issue key
+          type: string
+          required: true
+          description: The issue where the decision was written.
+        quote:
+          title: Exact quote
+          type: string
+          required: true
+          description: The decision sentence, copied verbatim from the issue.
+    - key: scan-project-decisions
+      name: Scan project for decisions
+      function: action-scan
+      actionVerb: CREATE
+      description: >
+        Scans recent issues in a Jira project for decision statements in descriptions
+        and comments and records them with verified quotes.
+      inputs:
+        projectKey:
+          title: Project key
+          type: string
+          required: true
+          description: The Jira project key, e.g. "DL".
+
+  rovo:mcp:
+    - key: decision-ledger-mcp
+      name: Decision Ledger
+      tools:
+        - search-decisions
+        - check-issue-against-decisions
+
+  function:
+    - key: resolver
+      handler: index.resolverHandler
+    - key: action-search
+      handler: index.searchDecisionsAction
+    - key: action-check
+      handler: index.checkIssueAction
+    - key: action-record
+      handler: index.recordDecisionAction
+    - key: action-scan
+      handler: index.scanProjectAction
+
+resources:
+  - key: panel
+    path: src/frontend/index.jsx
+
+permissions:
+  scopes:
+    - read:jira-work
+    - storage:app
+
+app:
+  runtime:
+    name: nodejs24.x
+  id: ari:cloud:ecosystem::app/REPLACE-WITH-forge-register

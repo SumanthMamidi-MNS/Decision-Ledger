@@ -1,0 +1,7 @@
+# Decisions
+
+- 2026-12-15: Build "Decision Ledger" as a new Forge app instead of porting a Python repo, because Forge runs Node and the theme rewards org context, not code scanning.
+- 2026-12-15: Jira-only for v1 (no Confluence), because Jira+Confluence apps hit a known rovo:mcp bug and multi-product installs add setup risk in a 2-day window.
+- 2026-12-15: Verification is deterministic string matching (normalised whitespace/quotes), not an LLM judge, so "verified" is provable and free to run.
+- 2026-12-15: Rovo agent for reasoning instead of Forge LLM calls, because Rovo is free on judge sites and Forge LLM usage is billed with no credits.
+- 2026-12-15: Forge CLI installed as a project dev dependency (npx forge), to avoid a global install.

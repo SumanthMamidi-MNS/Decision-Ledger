@@ -1,0 +1,55 @@
+# Architecture — Decision Ledger
+
+A Jira Forge app that records team decisions with **verbatim, code-verified quotes**
+and surfaces them on related issues, so teams stop re-opening settled questions.
+Principle: *AI may propose, code verifies.*
+
+## Tech stack
+
+- Language: JavaScript (ES modules), Node runtime `nodejs24.x` on Forge
+- Platform: Atlassian Forge (Jira); Forge CLI installed locally as a dev dependency
+- Storage: Forge KVS (`@forge/kvs`), keys prefixed `decision:`
+- UI: Forge UI Kit (`@forge/react`) in a `jira:issuePanel`
+- AI: Rovo agent (`rovo:agent`) calling Forge `action` modules; same actions exposed
+  over MCP (`rovo:mcp`). No paid LLM calls from app code.
+- Tests: Node's built-in `node:test`; lint: ESLint + `forge lint`
+
+## Folder structure
+
+```
+manifest.yml            Forge modules, scopes, runtime
+src/
+  index.js              exports: resolver handler + Rovo action handlers
+  core/                 pure logic, no Forge imports (unit-tested)
+    adf.js              Atlassian Document Format -> plain text
+    text.js             normalisation, tokenising, relevance scoring
+    extract.js          finds decision sentences in text
+    verify.js           checks a quote exists verbatim in its source
+  jira.js               Jira REST calls (issue, comments, JQL search)
+  store.js              KVS read/write for decisions
+  service.js            use-cases: scan, record, verify, related, search
+  resolvers.js          UI resolver functions
+  actions.js            Rovo action handlers
+  frontend/index.jsx    issue panel UI
+test/                   node:test unit tests for src/core
+```
+
+## Data flow
+
+1. **Capture**: "Scan project" (panel button) runs a JQL search, reads descriptions
+   and comments, and `extract.js` picks sentences with decision markers ("Decision:",
+   "we decided", "agreed"). The Rovo agent can also *record* a decision, but
+   `verify.js` rejects any quote that is not verbatim in the cited issue/comment.
+2. **Store**: each decision = `{id, issueKey, sourceType, sourceId, quote, author,
+   decidedAt, recordedAt, status}` in KVS.
+3. **Verify**: on every read, the source text is re-fetched and the quote checked:
+   `verified`, `stale` (source edited, quote gone) or `missing` (source deleted).
+4. **Surface**: the issue panel ranks stored decisions by token relevance to the
+   current issue and shows the top matches with status badges and source links.
+   The Rovo agent answers "what did we decide about X" using only verified quotes.
+
+## Deployment / how it runs
+
+Runs on Atlassian infrastructure (Forge). `forge deploy` + `forge install` to a Jira
+Cloud developer site; judges install from a Forge share link. Nothing is hosted
+outside Atlassian.
