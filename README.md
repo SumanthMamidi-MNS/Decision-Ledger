@@ -24,6 +24,8 @@ paraphrase of a decision is not the decision.
 | **Verifies** | A decision is stored only if its quote appears **word-for-word** in the source. Paraphrases are rejected, whether a human or the AI agent wrote them. |
 | **Re-checks** | Every time a decision is shown, the source is re-read. If the comment was edited it shows **Source changed**; if it was deleted it shows **Source deleted**. |
 | **Warns** | A panel on every Jira issue lists past decisions related to it, with the quote, author, date and a link. |
+| **Interrupts** | When a new issue is created that likely contradicts a verified decision, the app posts one warning comment straight away, before anyone starts work. |
+| **Audits** | A project page lists every decision with status filters and search, and re-verifies all of them on load. |
 | **Answers** | A Rovo agent answers "what did we decide about X?" and "does this issue conflict with past decisions?" using only verified quotes. |
 | **Connects** | The same tools are exposed over MCP, so external AI agents can ask what your team decided. |
 
@@ -51,7 +53,11 @@ Jira issues + comments ──scan / record──► extract decision sentences
   shows which terms matched.
 - **Conflict judgement:** done by the Rovo agent, which reads the issue and the verified
   quotes side by side and explains agree/contradict/unrelated, quoting both.
+- **Proactive warnings:** an `avi:jira:created:issue` trigger runs the same relevance check with a
+  stricter bar (score ≥ 0.2 and ≥ 3 shared terms, tuned on the demo scenario) and comments at
+  most once per issue. The app ignores its own comments when it extracts decisions.
 - **Runs entirely on Atlassian:** no external servers and no paid LLM calls from app code.
+  Forge flagged the deployment as eligible for *Runs on Atlassian*.
 
 ## Tech
 
@@ -62,21 +68,22 @@ Forge (Node 24 runtime) · Jira REST v3 · Forge KVS · UI Kit (`@forge/react`) 
 src/core/      pure logic: ADF→text, decision extraction, quote verification, relevance
 src/service.js use-cases (scan, record, re-verify, related, search), dependency-injected
 src/jira.js    Jira REST wrapper          src/store.js   KVS persistence
-src/actions.js Rovo / MCP handlers        src/resolvers.js  panel backend
-src/frontend/  issue panel UI             scripts/       demo data + seeding
+src/actions.js Rovo / MCP handlers        src/resolvers.js  panel + page backend
+src/triggers.js new-issue warnings        src/frontend/  issue panel, project page
+scripts/       demo data + seeding
 ```
 
 ## Run it
 
 Prerequisites: Node 22 or 24, a free [Atlassian Cloud developer site](https://developer.atlassian.com/platform/forge/getting-started/)
-with Rovo enabled, and an [Atlassian API token](https://id.atlassian.com/manage-profile/security/api-tokens).
+with Rovo enabled (free developer sites cannot enable Rovo; `npx forge site provision` creates a 90-day demo site that has it), and an [Atlassian API token](https://id.atlassian.com/manage-profile/security/api-tokens).
 
 ```powershell
 npm install
 npx forge login
 npx forge register          # first time only: writes your app id into manifest.yml
-npx forge deploy -e development
-npx forge install --product jira --site YOUR-SITE.atlassian.net -e development
+npx forge deploy -e production
+npx forge install --product jira --site YOUR-SITE.atlassian.net -e production
 ```
 
 After the first install, `start.bat` runs the tests, deploys and opens your site.
@@ -97,7 +104,7 @@ Open one of the new issues and click **Scan project for decisions**.
 ## Tests
 
 ```powershell
-npm test     # 14 unit + scenario tests, including the full demo scenario
+npm test     # 17 unit + scenario tests, including the full demo scenario
 npm run lint # ESLint + forge lint
 ```
 

@@ -96,3 +96,52 @@ test('recordDecision accepts verbatim quotes and rejects paraphrases', async () 
   const missing = await service.recordDecision('NOPE-1', 'whatever whatever whatever');
   assert.equal(missing.ok, false);
 });
+
+test('warnOnNewIssue comments once on a real conflict and stays quiet otherwise', async () => {
+  const comments = [];
+  const warned = new Set();
+  const { issues } = setup();
+  issues['DL-10'] = {
+    key: 'DL-10',
+    summary: 'Fix typo on pricing page',
+    description: 'The word anual should be annual.',
+    status: 'To Do',
+    sources: [],
+  };
+  const db = new Map();
+  const live = createService({
+    loadIssueWithSources: async (k) => structuredClone(issues[k] ?? null),
+    recentIssueKeys: async () => Object.keys(issues),
+    getBaseUrl: async () => 'https://example.atlassian.net',
+    addComment: async (key, body) => comments.push({ key, body }),
+    buildWarning: (ds) => ({ decisions: ds.map((d) => d.issueKey) }),
+    store: {
+      decisionId: (k, t, s, q) => `${k}:${s}:${q.length}`,
+      saveDecision: async (d) => (db.has(d.id) ? false : (db.set(d.id, d), true)),
+      listDecisions: async () => [...db.values()],
+      wasWarned: async (k) => warned.has(k),
+      markWarned: async (k) => warned.add(k),
+    },
+  });
+  await live.scanProject('DL');
+
+  const hit = await live.warnOnNewIssue('DL-9');
+  assert.equal(hit.warned, true);
+  assert.deepEqual(comments, [{ key: 'DL-9', body: { decisions: ['DL-1'] } }]);
+
+  assert.equal((await live.warnOnNewIssue('DL-9')).reason, 'already-warned');
+  assert.equal((await live.warnOnNewIssue('DL-10')).reason, 'no-conflict');
+  assert.equal(comments.length, 1);
+});
+
+test('listProject returns needing-attention decisions first', async () => {
+  const { service, issues } = setup();
+  await service.scanProject('DL');
+  issues['DL-2'].sources[0].text = 'We changed our minds about deploy days.';
+  const list = await service.listProject('DL');
+  assert.deepEqual(list.map((d) => [d.issueKey, d.status]), [
+    ['DL-2', 'stale'],
+    ['DL-1', 'verified'],
+  ]);
+  assert.deepEqual(await service.listProject('OTHER'), []);
+});

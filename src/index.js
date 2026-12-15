@@ -5,3 +5,4 @@ export {
   recordDecisionAction,
   scanProjectAction,
 } from './actions.js';
+export { onIssueCreated } from './triggers.js';

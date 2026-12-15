@@ -33,4 +33,10 @@ resolver.define('recordDecision', async (req) => {
   return service.recordDecision(issueKey, quote, { recordedBy: req.context?.accountId });
 });
 
+resolver.define('getProjectDecisions', async (req) => {
+  const projectKey = projectKeyOf(req);
+  if (!projectKey) return { error: 'No project in context.' };
+  return { projectKey, decisions: await service.listProject(projectKey) };
+});
+
 export const resolverHandler = resolver.getDefinitions();

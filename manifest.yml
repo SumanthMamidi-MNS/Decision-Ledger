@@ -8,6 +8,21 @@ modules:
       title: Decision Ledger
       icon: https://developer.atlassian.com/platform/forge/images/icons/issue-panel-icon.svg
 
+  jira:projectPage:
+    - key: decision-ledger-project-page
+      resource: project-page
+      resolver:
+        function: resolver
+      render: native
+      title: Decision Ledger
+      icon: https://developer.atlassian.com/platform/forge/images/icons/issue-panel-icon.svg
+
+  trigger:
+    - key: decision-ledger-issue-created
+      function: on-issue-created
+      events:
+        - avi:jira:created:issue
+
   rovo:agent:
     - key: decision-ledger-agent
       name: Decision Ledger
@@ -117,14 +132,19 @@ modules:
       handler: index.recordDecisionAction
     - key: action-scan
       handler: index.scanProjectAction
+    - key: on-issue-created
+      handler: index.onIssueCreated
 
 resources:
   - key: panel
     path: src/frontend/index.jsx
+  - key: project-page
+    path: src/frontend/project.jsx
 
 permissions:
   scopes:
     - read:jira-work
+    - write:jira-work
     - storage:app
 
 app:

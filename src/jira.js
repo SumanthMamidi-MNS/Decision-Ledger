@@ -59,6 +59,8 @@ export async function loadIssueWithSources(issueKey) {
     );
     const comments = page?.comments ?? [];
     for (const c of comments) {
+      // Skip comments written by apps (including our own warnings, which quote decisions).
+      if (c.author?.accountType === 'app') continue;
       sources.push({
         type: 'comment',
         id: String(c.id),
@@ -88,4 +90,12 @@ export async function recentIssueKeys(projectKey, max = 50) {
     body: JSON.stringify({ jql, fields: ['summary'], maxResults: max }),
   });
   return (result?.issues ?? []).map((i) => i.key);
+}
+
+/** Adds a comment (ADF body) to an issue as the app. */
+export async function addComment(issueKey, adfBody) {
+  return jira(route`/rest/api/3/issue/${issueKey}/comment`, {
+    method: 'POST',
+    body: JSON.stringify({ body: adfBody }),
+  });
 }

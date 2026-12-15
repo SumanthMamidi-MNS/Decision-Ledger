@@ -30,6 +30,9 @@ src/
   service.js            use-cases: scan, record, verify, related, search
   resolvers.js          UI resolver functions
   actions.js            Rovo action handlers
+  triggers.js           avi:jira:created:issue -> warning comment
+  frontend/project.jsx  project-level Decision Ledger page
+  frontend/components.jsx shared decision card
   frontend/index.jsx    issue panel UI
 test/                   node:test unit tests for src/core
 ```
@@ -47,9 +50,17 @@ test/                   node:test unit tests for src/core
 4. **Surface**: the issue panel ranks stored decisions by token relevance to the
    current issue and shows the top matches with status badges and source links.
    The Rovo agent answers "what did we decide about X" using only verified quotes.
+5. **Interrupt**: on issue creation a trigger scores the new issue against stored decisions
+   (stricter bar: score >= 0.2, >= 3 shared terms) and posts one ADF warning comment,
+   tracked by a `warned:<issueKey>` KVS flag. App-authored comments are never treated as
+   decision sources.
+6. **Audit**: a `jira:projectPage` lists all project decisions, re-verified on load,
+   needing-attention first, with search and status filters.
 
 ## Deployment / how it runs
 
-Runs on Atlassian infrastructure (Forge). `forge deploy` + `forge install` to a Jira
-Cloud developer site; judges install from a Forge share link. Nothing is hosted
-outside Atlassian.
+Runs on Atlassian infrastructure (Forge); nothing is hosted outside Atlassian.
+- development env -> sumanthmamidi.atlassian.net (no Rovo; used for quick checks)
+- production env  -> one-atlas-locs.atlassian.net (Forge demo site with Rovo, expires
+  2027-03-15; used for the video and judging). Judges install via a Forge share link.
+Scopes: read:jira-work, write:jira-work (warning comments), storage:app.

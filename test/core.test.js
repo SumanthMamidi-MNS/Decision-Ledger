@@ -93,3 +93,18 @@ test('verifyStatus reports verified, stale and missing', () => {
   assert.equal(verifyStatus(quote, 'Decision: logins may use passwords.'), STATUS.STALE);
   assert.equal(verifyStatus(quote, null), STATUS.MISSING);
 });
+
+test('buildWarningAdf produces a warning panel with one bullet per decision', async () => {
+  const { buildWarningAdf } = await import('../src/core/adf.js');
+  const doc = buildWarningAdf([
+    { issueKey: 'DL-1', issueSummary: 'Auth', quote: 'Decision: SSO only.', author: 'Ravi', url: 'https://x/browse/DL-1' },
+  ]);
+  const panel = doc.content[0];
+  assert.equal(panel.type, 'panel');
+  assert.equal(panel.attrs.panelType, 'warning');
+  const list = panel.content.find((n) => n.type === 'bulletList');
+  assert.equal(list.content.length, 1);
+  const text = adfToText(doc);
+  assert.match(text, /may conflict with 1 past decision\./);
+  assert.match(text, /"Decision: SSO only\."/);
+});

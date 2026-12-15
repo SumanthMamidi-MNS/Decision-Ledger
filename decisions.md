@@ -9,3 +9,6 @@
 - 2026-12-15: Deferred the app.rovo manifest block (needed for rovo:mcp from 5 Jan 2027): Forge CLI 14.2 rejects it; add it after upgrading Node to 24.22+ and the CLI to 16.x.
 - 2026-12-15: React pinned to 18.x because @forge/react 12 bundles react-reconciler 0.29, which does not support React 19 (panel hung on load).
 - 2026-12-15: Moved testing and demo to a Forge demo site (one-atlas-locs.atlassian.net, expires 2027-03-15) because free developer sites cannot enable Rovo.
+- 2026-12-15: New-issue warnings use a stricter bar than the panel (score >= 0.2 and >= 3 shared terms), tuned on the demo scenario, so unprompted comments only appear for likely conflicts.
+- 2026-12-15: App-authored comments are excluded as decision sources, so the app's warning comments (which quote decisions) are never re-ingested.
+- 2026-12-15: Production environment on the Rovo demo site for video/judging; development environment stays on the first site.

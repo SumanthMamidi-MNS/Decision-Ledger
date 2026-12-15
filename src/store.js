@@ -39,3 +39,13 @@ export async function listDecisions() {
   } while (cursor);
   return all;
 }
+
+const WARNED = 'warned:';
+
+export async function wasWarned(issueKey) {
+  return Boolean(await kvs.get(`${WARNED}${issueKey}`));
+}
+
+export async function markWarned(issueKey) {
+  await kvs.set(`${WARNED}${issueKey}`, new Date().toISOString());
+}

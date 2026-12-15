@@ -24,18 +24,18 @@ findstr /c:"REPLACE-WITH-forge-register" manifest.yml >nul && (
   exit /b 1
 )
 
-echo [..] Deploying to the development environment...
-call npx forge deploy --non-interactive -e development || (echo [X] Deploy failed & exit /b 1)
+echo [..] Deploying to the production environment...
+call npx forge deploy --non-interactive -e production || (echo [X] Deploy failed & exit /b 1)
 
 if not exist .forge-site (
   echo [!] Deployed. To install, run once:
-  echo     npx forge install --product jira --site YOUR-SITE.atlassian.net -e development
+  echo     npx forge install --product jira --site YOUR-SITE.atlassian.net -e production
   echo     then save your site name in a file called .forge-site to auto-open it next time.
   exit /b 0
 )
 
 set /p SITE=<.forge-site
-call npx forge install --non-interactive --upgrade --product jira --site %SITE% -e development >nul 2>nul
+call npx forge install --non-interactive --upgrade --product jira --site %SITE% -e production >nul 2>nul
 echo [OK] Opening https://%SITE%/jira
 start "" "https://%SITE%/jira"
 endlocal

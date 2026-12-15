@@ -42,3 +42,43 @@ export function adfToText(node) {
     }
   }
 }
+
+const t = (text, marks) => (marks ? { type: 'text', text, marks } : { type: 'text', text });
+const p = (...content) => ({ type: 'paragraph', content });
+
+/**
+ * Builds the ADF body of the warning comment posted on a new issue.
+ * @param {Array<{issueKey: string, issueSummary: string, quote: string, author: string, url?: string}>} decisions
+ */
+export function buildWarningAdf(decisions) {
+  const n = decisions.length;
+  const items = decisions.map((d) => ({
+    type: 'listItem',
+    content: [
+      p(
+        d.url ? t(d.issueKey, [{ type: 'link', attrs: { href: d.url } }]) : t(d.issueKey),
+        t(` (${d.issueSummary}), ${d.author}: `),
+        t(`"${d.quote}"`, [{ type: 'em' }]),
+      ),
+    ],
+  }));
+  return {
+    type: 'doc',
+    version: 1,
+    content: [
+      {
+        type: 'panel',
+        attrs: { panelType: 'warning' },
+        content: [
+          p(
+            t('Decision Ledger: ', [{ type: 'strong' }]),
+            t(`this issue may conflict with ${n} past decision${n > 1 ? 's' : ''}. `),
+            t('Each quote below was verified against its source just now.'),
+          ),
+          { type: 'bulletList', content: items },
+          p(t('If the decision should change, reopen the original discussion so the record stays accurate.')),
+        ],
+      },
+    ],
+  };
+}

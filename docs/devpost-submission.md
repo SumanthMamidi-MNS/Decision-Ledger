@@ -19,6 +19,9 @@ not the decision.
   edited) or Source deleted.
 - **Warns** in a panel on each Jira issue that lists the past decisions related to it, with
   quote, author, date, link and the matched terms.
+- **Interrupts**: when a new issue is created that contradicts a verified decision, the app
+  posts one warning comment, before anyone starts work.
+- **Audits** with a project page that lists every decision, filtered by status and searchable.
 - **Answers** through a Rovo agent ("Does DL-9 conflict with any past decisions?") that cites
   only verified quotes, and through MCP tools for external agents.
 
@@ -28,7 +31,7 @@ not the decision.
 - Four Rovo actions: search, check-issue, record and scan. The agent prompt only allows
   citing decisions whose status is "verified". `rovo:mcp` exposes search and check-issue.
 - Deterministic core logic: ADF to text, decision-sentence extraction, normalised verbatim
-  matching, and IDF-weighted relevance with light stemming. It has 14 unit and scenario
+  matching, and IDF-weighted relevance with light stemming. It has 17 unit and scenario
   tests, including the full demo scenario.
 - Nothing is hosted outside Atlassian, and the app code makes no paid LLM calls. The deploy
   was flagged as eligible for Runs on Atlassian.

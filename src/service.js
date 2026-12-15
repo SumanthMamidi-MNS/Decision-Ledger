@@ -6,13 +6,20 @@ import { checkQuote, verifyStatus, STATUS } from './core/verify.js';
 import { tokenize, relevance, documentFrequency } from './core/text.js';
 
 const MIN_SCORE = 0.12;
+// Stricter bar for unprompted warnings on new issues (tuned on the demo scenario:
+// real conflicts scored 0.27-0.47 with 4-6 shared terms, unrelated issues <= 0.13 with 2).
+export const ALERT_MIN_SCORE = 0.2;
+export const ALERT_MIN_TERMS = 3;
 
 /**
  * @param {{
  *   loadIssueWithSources: (key: string) => Promise<any>,
  *   recentIssueKeys: (projectKey: string, max?: number) => Promise<string[]>,
  *   getBaseUrl: () => Promise<string>,
- *   store: { decisionId: Function, saveDecision: Function, listDecisions: Function },
+ *   store: { decisionId: Function, saveDecision: Function, listDecisions: Function,
+ *            wasWarned?: Function, markWarned?: Function },
+ *   addComment?: (issueKey: string, adfBody: object) => Promise<unknown>,
+ *   buildWarning?: (decisions: object[]) => object,
  *   now?: () => string,
  * }} deps
  */
@@ -117,6 +124,33 @@ export function createService(deps) {
         recordedHere: await withStatus(own),
         totalDecisions: decisions.length,
       };
+    },
+
+    /**
+     * Called when an issue is created: if it likely conflicts with verified past
+     * decisions, posts one warning comment (at most once per issue).
+     */
+    async warnOnNewIssue(issueKey) {
+      if (await store.wasWarned(issueKey)) return { warned: false, reason: 'already-warned' };
+      const data = await this.relatedToIssue(issueKey, { limit: 3 });
+      if (!data) return { warned: false, reason: 'issue-not-found' };
+      const conflicts = data.related.filter(
+        (d) => d.status === STATUS.VERIFIED && d.score >= ALERT_MIN_SCORE && d.matchedTerms.length >= ALERT_MIN_TERMS,
+      );
+      if (conflicts.length === 0) return { warned: false, reason: 'no-conflict' };
+      await deps.addComment(issueKey, deps.buildWarning(conflicts));
+      await store.markWarned(issueKey);
+      return { warned: true, decisions: conflicts.map((d) => d.issueKey) };
+    },
+
+    /** All decisions recorded in a project, re-verified, needing-attention first. */
+    async listProject(projectKey) {
+      const prefix = `${projectKey}-`;
+      const decisions = (await store.listDecisions()).filter((d) => d.issueKey.startsWith(prefix));
+      const order = { [STATUS.MISSING]: 0, [STATUS.STALE]: 1, [STATUS.VERIFIED]: 2 };
+      return (await withStatus(decisions)).sort(
+        (a, b) => order[a.status] - order[b.status] || String(b.decidedAt).localeCompare(String(a.decidedAt)),
+      );
     },
 
     /** Free-text search over decisions. */
