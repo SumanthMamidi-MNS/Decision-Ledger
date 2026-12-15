@@ -7,7 +7,7 @@
   "type": "module",
   "main": "src/index.js",
   "scripts": {
-    "lint": "eslint src test && forge lint",
+    "lint": "eslint src test scripts && forge lint",
     "test": "node --test test/*.test.js",
     "deploy": "forge deploy",
     "tunnel": "forge tunnel"

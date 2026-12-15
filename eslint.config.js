@@ -5,7 +5,7 @@ import react from 'eslint-plugin-react';
 export default [
   js.configs.recommended,
   {
-    files: ['src/**/*.{js,jsx}', 'test/**/*.js'],
+    files: ['src/**/*.{js,jsx}', 'test/**/*.js', 'scripts/**/*.mjs'],
     languageOptions: {
       ecmaVersion: 'latest',
       sourceType: 'module',
