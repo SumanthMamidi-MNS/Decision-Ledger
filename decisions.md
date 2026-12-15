@@ -5,3 +5,4 @@
 - 2026-12-15: Verification is deterministic string matching (normalised whitespace/quotes), not an LLM judge, so "verified" is provable and free to run.
 - 2026-12-15: Rovo agent for reasoning instead of Forge LLM calls, because Rovo is free on judge sites and Forge LLM usage is billed with no credits.
 - 2026-12-15: Forge CLI installed as a project dev dependency (npx forge), to avoid a global install.
+- 2026-12-15: Pinned Forge CLI 14.2.0, the newest that supports the installed Node 24.14 (CLI 15+ needs Node 24.22+).

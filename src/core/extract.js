@@ -3,6 +3,7 @@
 
 const MARKERS = [
   /^\s*(?:final\s+)?decision\s*[:\-–]/i,
+  /\b(?:final\s+)?decision\s*:/i,
   /^\s*decided\s*[:\-–]/i,
   /^\s*agreed\s*[:\-–]/i,
   /^\s*resolution\s*[:\-–]/i,
