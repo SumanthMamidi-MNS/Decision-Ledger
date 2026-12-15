@@ -1,10 +1,10 @@
 // Thin wrapper over the Jira Cloud REST API v3 via Forge.
 
-import api, { route } from '@forge/api';
+import { asApp, route } from '@forge/api';
 import { adfToText } from './core/adf.js';
 
 async function jira(path, options = {}) {
-  const res = await api.asApp().requestJira(path, {
+  const res = await asApp().requestJira(path, {
     ...options,
     headers: { Accept: 'application/json', 'Content-Type': 'application/json', ...options.headers },
   });

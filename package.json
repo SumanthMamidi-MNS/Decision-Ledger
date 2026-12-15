@@ -4,11 +4,10 @@
   "description": "Jira Forge app that records team decisions with code-verified quotes and surfaces them on related issues.",
   "private": true,
   "license": "MIT",
-  "type": "module",
   "main": "src/index.js",
   "scripts": {
     "lint": "eslint src test scripts && forge lint",
-    "test": "node --test test/*.test.js",
+    "test": "node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON --test test/*.test.js",
     "deploy": "forge deploy",
     "tunnel": "forge tunnel"
   },

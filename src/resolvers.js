@@ -1,7 +1,12 @@
 // Backend functions called by the issue panel via invoke().
 
-import Resolver from '@forge/resolver';
+import ResolverModule from '@forge/resolver';
+
 import { service } from './app.js';
+
+// @forge/resolver is CommonJS (exports.default); depending on bundler interop the default
+// import may be the whole exports object, so unwrap it.
+const Resolver = ResolverModule.default ?? ResolverModule;
 
 const resolver = new Resolver();
 
