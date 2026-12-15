@@ -13,7 +13,7 @@ export default [
       globals: { ...globals.node, ...globals.browser },
     },
     plugins: { react },
-    settings: { react: { version: '19' } },
+    settings: { react: { version: '18' } },
     rules: {
       ...react.configs.recommended.rules,
       'react/react-in-jsx-scope': 'off',
