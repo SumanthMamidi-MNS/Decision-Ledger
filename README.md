@@ -34,6 +34,17 @@ paraphrase of a decision is not the decision.
 what counts as a recorded decision. It can only cite quotes that deterministic code has
 already checked against the live Jira content.
 
+## Screenshots
+
+| | |
+|---|---|
+| ![Warning comment posted on a new issue](docs/screenshots/1-warning-comment.png) | ![Issue panel with a verified decision](docs/screenshots/2-issue-panel.png) |
+| A new issue gets a warning comment quoting the deploy rule it contradicts. | The issue panel shows the past decision with its exact quote and a **Verified** badge. |
+| ![Project page listing every decision](docs/screenshots/3-project-page.png) | ![Rovo agent explaining a conflict](docs/screenshots/4-rovo-agent.png) |
+| The project page lists every decision, re-verified on load. | The Rovo agent explains why DL-9 conflicts with the PostgreSQL decision. |
+| ![A paraphrased quote is rejected](docs/screenshots/5-paraphrase-rejected.png) | ![Evaluation results](docs/screenshots/6-evaluation.png) |
+| A paraphrase is rejected: only word-for-word quotes are recorded. | `npm run eval` on 40 labelled issues. |
+
 ## How it works
 
 ```
