@@ -136,6 +136,10 @@ accuracy claim. Details and the misses: [docs/evaluation.md](docs/evaluation.md)
   agreement from contradiction (4 of 6 agreeing issues still get a warning). The Rovo agent makes
   that judgement when asked; an embedding or LLM-based second pass is the next step.
 
+## Privacy and support
+
+See [PRIVACY.md](PRIVACY.md). Questions and bug reports: [GitHub issues](https://github.com/SumanthMamidi-MNS/Decision-Ledger/issues).
+
 ## License
 
 MIT

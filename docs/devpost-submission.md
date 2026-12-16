@@ -64,4 +64,4 @@ Requires a Jira Cloud site with Rovo enabled.
 4. In Rovo chat, choose the **Decision Ledger** agent and ask
    "Does DL-9 conflict with any past decisions?"
 
-**Links:** repo `<GITHUB URL>` · video `<YOUTUBE URL>`
+**Links:** repo https://github.com/SumanthMamidi-MNS/Decision-Ledger · video `<YOUTUBE URL>`

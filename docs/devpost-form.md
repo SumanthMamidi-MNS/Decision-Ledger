@@ -89,7 +89,7 @@ jira-rest-api
 ```
 
 **"Try it out" links**
-- YOU: GitHub repo URL, after we push.
+- https://github.com/SumanthMamidi-MNS/Decision-Ledger
 - YOU: the installation link (same as page 3).
 
 **Image gallery** (3:2 screenshots)
