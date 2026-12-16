@@ -3,7 +3,6 @@ import ForgeReconciler, {
   Box,
   Button,
   EmptyState,
-  Heading,
   Inline,
   Lozenge,
   LoadingButton,
@@ -102,8 +101,8 @@ function App() {
       <Stack space="space.250">
         <Stack space="space.100">
           <Inline space="space.100" alignBlock="center">
-            <Heading size="large">Decision Ledger</Heading>
             <Lozenge appearance="new">{data.projectKey}</Lozenge>
+            <Text weight="medium">{counts.all} recorded decisions</Text>
           </Inline>
           <Text color="color.text.subtle">
             Every decision your team made in this project, each backed by an exact quote. Each quote

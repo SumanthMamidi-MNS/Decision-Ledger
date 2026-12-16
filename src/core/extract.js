@@ -1,6 +1,20 @@
 // Finds decision statements in free text. Returned quotes are exact substrings
 // of the input, so they verify by construction.
 
+// "this replaces DL-3", "supersedes the decision in DL-3", "overrides DL-3".
+const SUPERSEDES =
+  /\b(?:replaces|supersedes|overrides|overturns)\s+(?:the\s+)?(?:(?:earlier|previous|old)\s+)?(?:decision\s+(?:in|on|from)\s+)?([A-Z][A-Z0-9]+-\d+)\b/i;
+
+/**
+ * Issue key that a decision sentence says it replaces, or null.
+ * @param {string} sentence
+ * @returns {string|null}
+ */
+export function parseSupersedes(sentence) {
+  const m = SUPERSEDES.exec(String(sentence ?? ''));
+  return m ? m[1].toUpperCase() : null;
+}
+
 const MARKERS = [
   /^\s*(?:final\s+)?decision\s*[:\-–]/i,
   /\b(?:final\s+)?decision\s*:/i,
@@ -11,6 +25,7 @@ const MARKERS = [
   /\b(?:team|we)\s+(?:will|won't|will not)\s+(?:no longer|not|only)\b/i,
   /\bgoing forward,?\s+(?:we|all|the team)\b/i,
   /\bit (?:was|has been) (?:decided|agreed)\b/i,
+  SUPERSEDES,
 ];
 
 const MIN_LEN = 20;

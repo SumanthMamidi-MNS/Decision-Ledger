@@ -5,6 +5,7 @@ export const STATUS_UI = {
   verified: { label: 'Verified', appearance: 'success' },
   stale: { label: 'Source changed', appearance: 'moved' },
   missing: { label: 'Source deleted', appearance: 'removed' },
+  superseded: { label: 'Replaced', appearance: 'default' },
 };
 
 export const cardStyle = xcss({
@@ -45,6 +46,15 @@ export function DecisionCard({ decision }) {
           {`${source} by ${decision.author}${decision.decidedAt ? ` · ${formatDate(decision.decidedAt)}` : ''}`}
           {decision.matchedTerms?.length ? ` · matched: ${decision.matchedTerms.join(', ')}` : ''}
         </Text>
+        {decision.supersededBy && (
+          <Text size="small">
+            Replaced by{' '}
+            <Link href={decision.supersededBy.url} openNewTab>
+              {decision.supersededBy.issueKey}
+            </Link>
+            : <Em>“{decision.supersededBy.quote}”</Em>
+          </Text>
+        )}
       </Stack>
     </Box>
   );

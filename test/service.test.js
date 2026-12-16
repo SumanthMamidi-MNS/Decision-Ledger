@@ -145,3 +145,35 @@ test('listProject returns needing-attention decisions first', async () => {
   ]);
   assert.deepEqual(await service.listProject('OTHER'), []);
 });
+
+test('a later verified decision that replaces an issue marks its decisions superseded', async () => {
+  const { service, issues } = setup();
+  issues['DL-20'] = {
+    key: 'DL-20',
+    summary: 'Allow Friday hotfixes',
+    description: '',
+    status: 'Done',
+    sources: [
+      {
+        type: 'comment',
+        id: '2001',
+        text: 'Decision: this replaces DL-2, critical fixes may also deploy on Friday before noon.',
+        author: 'Meera',
+        at: '2026-12-01',
+      },
+    ],
+  };
+  await service.scanProject('DL');
+
+  const list = await service.listProject('DL');
+  const old = list.find((d) => d.issueKey === 'DL-2');
+  assert.equal(old.status, 'superseded');
+  assert.equal(old.supersededBy.issueKey, 'DL-20');
+  assert.match(old.supersededBy.quote, /Friday before noon/);
+  assert.equal(list.at(-1).issueKey, 'DL-2', 'replaced decisions sort last');
+
+  // If the replacing comment is edited away, the original decision applies again.
+  issues['DL-20'].sources[0].text = 'Never mind.';
+  const again = (await service.listProject('DL')).find((d) => d.issueKey === 'DL-2');
+  assert.equal(again.status, 'verified');
+});

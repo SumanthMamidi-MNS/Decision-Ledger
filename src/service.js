@@ -1,7 +1,7 @@
 // Use-cases shared by the issue panel and the Rovo actions.
 // Jira and storage access are injected so this module is unit-testable.
 
-import { extractDecisions } from './core/extract.js';
+import { extractDecisions, parseSupersedes } from './core/extract.js';
 import { checkQuote, verifyStatus, STATUS } from './core/verify.js';
 import { tokenize, relevance, documentFrequency } from './core/text.js';
 
@@ -28,6 +28,7 @@ export function createService(deps) {
   const { store } = deps;
 
   function toDecision(issue, source, quote, recordedBy, method) {
+    const supersedes = parseSupersedes(quote);
     return {
       id: store.decisionId(issue.key, source.type, source.id, quote),
       issueKey: issue.key,
@@ -40,12 +41,12 @@ export function createService(deps) {
       recordedAt: now(),
       recordedBy: recordedBy ?? null,
       method,
+      supersedes: supersedes && supersedes !== issue.key ? supersedes : null,
     };
   }
 
-  /** Re-checks decisions against current Jira content; fetches each issue once. */
-  async function withStatus(decisions) {
-    const cache = new Map();
+  /** Re-checks decisions against current Jira content; fetches each issue once per cache. */
+  async function verifyAll(decisions, cache) {
     const baseUrl = await deps.getBaseUrl();
     const out = [];
     for (const d of decisions) {
@@ -59,6 +60,31 @@ export function createService(deps) {
       });
     }
     return out;
+  }
+
+  /**
+   * Verified status plus supersession: a decision is "superseded" when a later
+   * decision, itself still verified, says it replaces the decision's issue.
+   * @param {object[]} decisions decisions to return
+   * @param {object[]} all every recorded decision (to find replacements)
+   */
+  async function withStatus(decisions, all) {
+    const cache = new Map();
+    const replacements = new Map();
+    for (const r of await verifyAll(all.filter((d) => d.supersedes), cache)) {
+      if (r.status !== STATUS.VERIFIED) continue;
+      const list = replacements.get(r.supersedes) ?? [];
+      list.push(r);
+      replacements.set(r.supersedes, list);
+    }
+    return (await verifyAll(decisions, cache)).map((d) => {
+      const by = (replacements.get(d.issueKey) ?? []).find(
+        (r) => r.issueKey !== d.issueKey && String(r.decidedAt) >= String(d.decidedAt),
+      );
+      return by
+        ? { ...d, status: STATUS.SUPERSEDED, supersededBy: { issueKey: by.issueKey, quote: by.quote, url: by.url } }
+        : d;
+    });
   }
 
   function rank(queryText, decisions, { excludeIssue } = {}) {
@@ -120,8 +146,8 @@ export function createService(deps) {
       const own = decisions.filter((d) => d.issueKey === issue.key);
       return {
         issue: { key: issue.key, summary: issue.summary, status: issue.status, description: issue.description },
-        related: await withStatus(ranked),
-        recordedHere: await withStatus(own),
+        related: await withStatus(ranked, decisions),
+        recordedHere: await withStatus(own, decisions),
         totalDecisions: decisions.length,
       };
     },
@@ -146,9 +172,10 @@ export function createService(deps) {
     /** All decisions recorded in a project, re-verified, needing-attention first. */
     async listProject(projectKey) {
       const prefix = `${projectKey}-`;
-      const decisions = (await store.listDecisions()).filter((d) => d.issueKey.startsWith(prefix));
-      const order = { [STATUS.MISSING]: 0, [STATUS.STALE]: 1, [STATUS.VERIFIED]: 2 };
-      return (await withStatus(decisions)).sort(
+      const all = await store.listDecisions();
+      const decisions = all.filter((d) => d.issueKey.startsWith(prefix));
+      const order = { [STATUS.MISSING]: 0, [STATUS.STALE]: 1, [STATUS.VERIFIED]: 2, [STATUS.SUPERSEDED]: 3 };
+      return (await withStatus(decisions, all)).sort(
         (a, b) => order[a.status] - order[b.status] || String(b.decidedAt).localeCompare(String(a.decidedAt)),
       );
     },
@@ -156,7 +183,7 @@ export function createService(deps) {
     /** Free-text search over decisions. */
     async search(query, { limit = 8 } = {}) {
       const decisions = await store.listDecisions();
-      return withStatus(rank(query, decisions).slice(0, limit));
+      return withStatus(rank(query, decisions).slice(0, limit), decisions);
     },
   };
 }

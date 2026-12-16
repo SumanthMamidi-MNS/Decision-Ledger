@@ -12,3 +12,7 @@
 - 2026-12-15: New-issue warnings use a stricter bar than the panel (score >= 0.2 and >= 3 shared terms), tuned on the demo scenario, so unprompted comments only appear for likely conflicts.
 - 2026-12-15: App-authored comments are excluded as decision sources, so the app's warning comments (which quote decisions) are never re-ingested.
 - 2026-12-15: Production environment on the Rovo demo site for video/judging; development environment stays on the first site.
+- 2026-12-16: Confluence sources deferred again: other Codegeist 2026 builders report Jira-required apps get 401 "scope does not match" calling Confluence, and Confluence scopes break rovo:mcp tool calls, which would risk the working MCP bonus.
+- 2026-12-16: A small hand-written synonym table instead of embeddings, because it is deterministic, free, and measurably lifted warning recall from 75% to 88% on the labelled set.
+- 2026-12-16: Supersession is computed on read from verified "replaces DL-n" decisions, never stored as a flag, so it can't drift from the source text.
+- 2026-12-16: Evaluation thresholds live in a test (recall >= 85%, precision >= 80%, zero unrelated warnings) so matching changes can't silently regress.

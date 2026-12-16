@@ -34,7 +34,12 @@ src/
   frontend/project.jsx  project-level Decision Ledger page
   frontend/components.jsx shared decision card
   frontend/index.jsx    issue panel UI
-test/                   node:test unit tests for src/core
+test/                   node:test unit, scenario and evaluation-guard tests
+scripts/
+  demo-data.mjs         demo scenario (seeded issues)
+  seed-demo.mjs         creates the demo issues via Jira REST (user's own token)
+  eval-set.mjs          40 labelled new issues (conflict / agrees / unrelated)
+  eval-lib.mjs, eval.mjs  runs the set through the real service: npm run eval
 ```
 
 ## Data flow
@@ -47,7 +52,12 @@ test/                   node:test unit tests for src/core
    decidedAt, recordedAt, status}` in KVS.
 3. **Verify**: on every read, the source text is re-fetched and the quote checked:
    `verified`, `stale` (source edited, quote gone) or `missing` (source deleted).
-4. **Surface**: the issue panel ranks stored decisions by token relevance to the
+   A decision whose sentence says "replaces/supersedes DL-n" is stored with
+   `supersedes: "DL-n"`; while that replacing decision is itself verified, the older
+   decisions on DL-n read as `superseded` with a `supersededBy` link. This is computed
+   on read, never stored, so editing away the replacement restores the old decision.
+4. **Surface**: the issue panel ranks stored decisions by token relevance (stemmed tokens
+   mapped through a small synonym table, e.g. Saturday/Sunday -> weekend) to the
    current issue and shows the top matches with status badges and source links.
    The Rovo agent answers "what did we decide about X" using only verified quotes.
 5. **Interrupt**: on issue creation a trigger scores the new issue against stored decisions

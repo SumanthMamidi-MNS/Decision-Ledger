@@ -27,12 +27,30 @@ const STOPWORDS = new Set(
   ).split(' '),
 );
 
-/** Splits text into lower-case content words (length > 2, no stopwords), lightly stemmed. */
+// Stemmed term -> canonical term, so different words for the same thing meet.
+// Kept small and conservative; measured with `npm run eval` (see docs/evaluation.md).
+const SYNONYM_GROUPS = {
+  weekend: ['saturday', 'sunday', 'weekend'],
+  password: ['password', 'passwd', 'credential'],
+  sso: ['sso', 'idp'],
+  mongodb: ['mongo', 'mongodb', 'nosql'],
+  postgresql: ['postgr', 'postgresql'],
+  deploy: ['deploy', 'deployment', 'releas', 'rollout'],
+  production: ['prod', 'production'],
+  tracker: ['track', 'tracker', 'pixel'],
+  third: ['third', 'external', 'vendor'],
+};
+const CANONICAL = new Map(
+  Object.entries(SYNONYM_GROUPS).flatMap(([canon, terms]) => terms.map((t) => [t, canon])),
+);
+
+/** Splits text into lower-case content words (length > 2, no stopwords), stemmed and canonicalised. */
 export function tokenize(text) {
   return normalize(text)
     .split(/[^a-z0-9]+/)
     .filter((w) => w.length > 2 && !STOPWORDS.has(w))
-    .map(stem);
+    .map(stem)
+    .map((w) => CANONICAL.get(w) ?? w);
 }
 
 /** Very small suffix stemmer so "migrating"/"migration"/"migrate" meet. */

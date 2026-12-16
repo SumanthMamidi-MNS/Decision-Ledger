@@ -113,7 +113,8 @@ function App() {
   if (!data) return <Spinner label="Checking past decisions" />;
 
   const conflicts = data.related.filter((d) => d.status === 'verified');
-  const outdated = data.related.filter((d) => d.status !== 'verified');
+  const outdated = data.related.filter((d) => d.status === 'stale' || d.status === 'missing');
+  const replaced = data.related.filter((d) => d.status === 'superseded');
 
   return (
     <Stack space="space.200">
@@ -146,6 +147,18 @@ function App() {
             The quoted text was edited or deleted since it was recorded.
           </Text>
           {outdated.map((d) => (
+            <DecisionCard key={d.id} decision={d} />
+          ))}
+        </Stack>
+      )}
+
+      {replaced.length > 0 && (
+        <Stack space="space.100">
+          <Heading size="xsmall">Replaced by a later decision</Heading>
+          <Text size="small" color="color.text.subtle">
+            These no longer apply; follow the newer decision instead.
+          </Text>
+          {replaced.map((d) => (
             <DecisionCard key={d.id} decision={d} />
           ))}
         </Stack>

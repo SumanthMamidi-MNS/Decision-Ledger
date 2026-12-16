@@ -21,6 +21,8 @@ not the decision.
   quote, author, date, link and the matched terms.
 - **Interrupts**: when a new issue is created that contradicts a verified decision, the app
   posts one warning comment, before anyone starts work.
+- **Evolves**: a new decision that says "this replaces DL-3" marks the old one Replaced and
+  links to the new rule, so warnings always cite what's current.
 - **Audits** with a project page that lists every decision, filtered by status and searchable.
 - **Answers** through a Rovo agent ("Does DL-9 conflict with any past decisions?") that cites
   only verified quotes, and through MCP tools for external agents.
@@ -31,8 +33,11 @@ not the decision.
 - Four Rovo actions: search, check-issue, record and scan. The agent prompt only allows
   citing decisions whose status is "verified". `rovo:mcp` exposes search and check-issue.
 - Deterministic core logic: ADF to text, decision-sentence extraction, normalised verbatim
-  matching, and IDF-weighted relevance with light stemming. It has 17 unit and scenario
-  tests, including the full demo scenario.
+  matching, and IDF-weighted relevance with light stemming and a small synonym table. It has
+  21 unit, scenario and evaluation tests.
+- Measured, not guessed: on 40 hand-labelled tickets, 88% of real conflicts get a warning
+  (up from 75% before the synonym table), the right decision ranks first 96% of the time,
+  and no unrelated ticket is ever warned. A test fails the build if quality drops.
 - Nothing is hosted outside Atlassian, and the app code makes no paid LLM calls. The deploy
   was flagged as eligible for Runs on Atlassian.
 
@@ -40,10 +45,14 @@ not the decision.
 - UI Kit needs React 18. With React 19 the panel never rendered.
 - An ESM/CommonJS interop issue broke the resolver after bundling.
 - Free developer sites cannot enable Rovo, so testing moved to a Forge demo site.
+- Word overlap finds the right topic but cannot tell agreement from contradiction: 4 of 6
+  on-topic tickets that agree with a decision still get a warning. The evaluation made this
+  visible, and it is the next thing to fix.
 
 ## What's next
-Confluence pages and Teamwork Graph as decision sources, embedding-based matching for
-synonyms, per-project permission filtering, and a Marketplace listing.
+Confluence pages and Teamwork Graph as decision sources (held back because Jira+Confluence
+apps currently break MCP tool calls), a second-pass judge that separates agreement from
+contradiction, per-project permission filtering, and a Marketplace listing.
 
 ## Testing instructions for judges
 Requires a Jira Cloud site with Rovo enabled.

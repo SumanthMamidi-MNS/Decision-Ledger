@@ -6,3 +6,6 @@
 - Deployed and installed on sumanthmamidi.atlassian.net; fixed two live bugs (React 19 vs UI Kit, ESM/CJS resolver interop). Panel scan, verified badge and fake-quote rejection confirmed live.
 - Moved testing to a Forge demo site with Rovo; Rovo agent confirmed answering conflicts with verified quotes. Drafted video script and Devpost write-up.
 - Upgrade: new-issue warning comments (trigger) and a project-level decision page; production install on the demo site. Both confirmed live: DL-12 warned with the DL-3 quote; project page lists 6 verified decisions.
+
+## 2026-12-16
+- Upgrade 2: "replaces DL-n" decisions mark older ones Replaced; synonym table in matching; labelled 40-issue evaluation (`npm run eval`, recall 75%->88%, precision 84%, 0 unrelated warnings) with a guard test; project page heading de-duplicated. Confluence deferred (scope/MCP bugs). 21 tests pass; deployed to development only.

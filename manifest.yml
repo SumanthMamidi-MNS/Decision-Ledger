@@ -36,6 +36,8 @@ modules:
           Quote it exactly, then give the issue key and link.
         - If a decision is "stale" or "missing", say its source changed or was deleted
           and that it should be re-confirmed. Never present it as current.
+        - If a decision is "superseded", say it was replaced and give the newer
+          decision from its replacedBy field (quote, issue key, link) as the current one.
         - If no verified decision matches, say so plainly. Do not guess.
         - When asked whether an issue conflicts with past decisions, call
           check-issue-against-decisions, then explain for each related decision whether

@@ -18,6 +18,7 @@ function brief(d) {
     decidedAt: d.decidedAt,
     url: d.url,
     ...(d.matchedTerms ? { matchedTerms: d.matchedTerms } : {}),
+    ...(d.supersededBy ? { replacedBy: d.supersededBy } : {}),
   };
 }
 

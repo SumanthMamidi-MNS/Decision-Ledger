@@ -7,6 +7,8 @@ export const STATUS = Object.freeze({
   VERIFIED: 'verified',
   STALE: 'stale',
   MISSING: 'missing',
+  // Still verbatim in its source, but a later verified decision says it replaces it.
+  SUPERSEDED: 'superseded',
 });
 
 const MIN_QUOTE_LEN = 15;

@@ -23,6 +23,7 @@ paraphrase of a decision is not the decision.
 | **Captures** | Scans a project's issue descriptions and comments for decision statements, or records one you paste. |
 | **Verifies** | A decision is stored only if its quote appears **word-for-word** in the source. Paraphrases are rejected, whether a human or the AI agent wrote them. |
 | **Re-checks** | Every time a decision is shown, the source is re-read. If the comment was edited it shows **Source changed**; if it was deleted it shows **Source deleted**. |
+| **Evolves** | A new decision that says "this replaces DL-3" marks DL-3's decision as **Replaced** and points to the new one. Warnings then cite only the current rule. If the replacing comment is edited away, the old decision applies again. |
 | **Warns** | A panel on every Jira issue lists past decisions related to it, with the quote, author, date and a link. |
 | **Interrupts** | When a new issue is created that likely contradicts a verified decision, the app posts one warning comment straight away, before anyone starts work. |
 | **Audits** | A project page lists every decision with status filters and search, and re-verifies all of them on load. |
@@ -104,15 +105,36 @@ Open one of the new issues and click **Scan project for decisions**.
 ## Tests
 
 ```powershell
-npm test     # 17 unit + scenario tests, including the full demo scenario
+npm test     # 21 unit, scenario and evaluation tests
+npm run eval # warning quality on 40 labelled issues (add --verbose for every case)
 npm run lint # ESLint + forge lint
+```
+
+### Measured quality
+
+On a labelled set of 40 new issues (24 real conflicts, 6 on-topic but agreeing, 10 unrelated):
+
+| Metric | Keywords only | + synonyms (current) |
+|---|---|---|
+| Warnings that cite the right decision (precision) | 82% | 84% |
+| Conflicts that got a warning (recall) | 75% | 88% |
+| Panel ranks the right decision first | 96% | 96% |
+| Unrelated issues warned | 0 of 10 | 0 of 10 |
+| On-topic but agreeing issues warned | 4 of 6 | 4 of 6 |
+
+The set was written by the developer, so treat it as a regression guard, not a field
+accuracy claim. Details and the misses: [docs/evaluation.md](docs/evaluation.md).
+
+```
 ```
 
 ## Limits and next steps
 
-- Jira only for now. Confluence pages and Teamwork Graph are the next sources.
+- Jira only for now. Confluence pages are the next source; see `decisions.md` for why they were held back.
 - Decisions are visible to anyone who can see the panel. Per-project permission filtering is planned.
-- Relevance is lexical. Embedding-based matching would catch synonyms such as "auth" and "login".
+- Relevance is lexical with a small synonym list. It finds the right topic well but cannot tell
+  agreement from contradiction (4 of 6 agreeing issues still get a warning). The Rovo agent makes
+  that judgement when asked; an embedding or LLM-based second pass is the next step.
 
 ## License
 

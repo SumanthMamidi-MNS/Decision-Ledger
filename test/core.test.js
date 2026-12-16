@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 
 import { adfToText } from '../src/core/adf.js';
 import { normalize, tokenize, relevance, documentFrequency } from '../src/core/text.js';
-import { extractDecisions, segments } from '../src/core/extract.js';
+import { extractDecisions, segments, parseSupersedes } from '../src/core/extract.js';
 import { checkQuote, verifyStatus, STATUS } from '../src/core/verify.js';
 
 const adf = {
@@ -107,4 +107,18 @@ test('buildWarningAdf produces a warning panel with one bullet per decision', as
   const text = adfToText(doc);
   assert.match(text, /may conflict with 1 past decision\./);
   assert.match(text, /"Decision: SSO only\."/);
+});
+
+test('tokenize maps synonyms to one term', () => {
+  assert.deepEqual(tokenize('Saturday release to prod'), tokenize('weekend deploy to production'));
+  assert.deepEqual(tokenize('store credentials'), tokenize('store passwords'));
+});
+
+test('parseSupersedes finds the replaced issue key and marks the sentence as a decision', () => {
+  assert.equal(parseSupersedes('Decision: this replaces DL-3, Friday deploys before noon are allowed.'), 'DL-3');
+  assert.equal(parseSupersedes('This supersedes the decision in ops-12.'), 'OPS-12');
+  assert.equal(parseSupersedes('We replaced the old logo.'), null);
+  assert.deepEqual(extractDecisions('This supersedes the previous decision in DL-3: deploys may run on Fridays.'), [
+    'This supersedes the previous decision in DL-3: deploys may run on Fridays.',
+  ]);
 });
