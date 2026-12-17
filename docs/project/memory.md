@@ -13,3 +13,4 @@
 
 ## 2026-12-17
 - Submission assets: recording cheat sheet, YouTube thumbnail and upload answers, 6 gallery screenshots taken on the demo site. README polished (badges, Codegeist note, compact 2-column screenshot grid); CLAUDE.md no longer tracked.
+- Reorganised docs into docs/project and docs/submission with an index; added a Fraunces-font banner to the README.

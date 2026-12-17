@@ -24,7 +24,7 @@ Hard limit: done in 2 days (15–16 Dec 2026). Hackathon deadline 23 Dec, 1:30 A
 ## Phase 3 — Ship (day 2)
 
 - [x] README with problem, architecture, install steps (screenshots pending)
-- [x] Video script (docs/demo-script.md) and Devpost text draft (docs/devpost-submission.md)
+- [x] Video script (docs/submission/demo-script.md) and Devpost text draft (docs/submission/devpost-submission.md)
 - [x] Production env deployed and installed on the demo site (dev removed there)
 - [x] Upgrade: new-issue warning comments + project Decision Ledger page (17 tests; both confirmed live on production: DL-12 got the DL-3 warning, project page lists 6 verified)
 - [x] Upgrade 2: decisions that replace older ones ("Replaced" status), synonym-aware matching, 40-case labelled evaluation (recall 75% -> 88%, 0 unrelated warnings), duplicate page heading removed; 21 tests; deployed to development (sumanthmamidi)

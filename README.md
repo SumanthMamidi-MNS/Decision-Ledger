@@ -1,6 +1,6 @@
 <div align="center">
 
-# Decision Ledger
+<img src="docs/assets/banner.png" alt="Decision Ledger" width="100%">
 
 **Stop re-arguing settled decisions.**
 
@@ -177,11 +177,15 @@ accuracy claim. Details and the remaining misses: [docs/evaluation.md](docs/eval
 
 ## Limits and next steps
 
-- **Jira only for now.** Confluence pages are the next source; [decisions.md](decisions.md) explains why they were held back.
+- **Jira only for now.** Confluence pages are the next source; [decisions.md](docs/project/decisions.md) explains why they were held back.
 - **Visibility:** decisions are visible to anyone who can see the panel. Per-project permission filtering is planned.
 - **Agreement vs. contradiction:** relevance is lexical, so it finds the right topic well but
   cannot tell agreement from contradiction (4 of 6 agreeing issues still get a warning). The Rovo
   agent makes that judgement when asked; an embedding or LLM-based second pass is the next step.
+
+## Documentation
+
+Planning, architecture, decisions and submission material are in [docs/](docs/).
 
 ## Privacy and support
 

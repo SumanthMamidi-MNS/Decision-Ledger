@@ -16,3 +16,4 @@
 - 2026-12-16: A small hand-written synonym table instead of embeddings, because it is deterministic, free, and measurably lifted warning recall from 75% to 88% on the labelled set.
 - 2026-12-16: Supersession is computed on read from verified "replaces DL-n" decisions, never stored as a flag, so it can't drift from the source text.
 - 2026-12-16: Evaluation thresholds live in a test (recall >= 85%, precision >= 80%, zero unrelated warnings) so matching changes can't silently regress.
+- 2026-12-17: Project docs moved under docs/ (project/, submission/); PRIVACY.md stays at the root because its URL is registered on the Forge distribution page.

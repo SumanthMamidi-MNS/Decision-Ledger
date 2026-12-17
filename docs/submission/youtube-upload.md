@@ -1,7 +1,7 @@
 # YouTube upload: every question, in order
 
-Thumbnail: `docs/thumbnail/thumbnail.png` (1280×720, under YouTube's 2 MB limit).
-To change it, edit `docs/thumbnail/thumbnail.html` and ask Claude to re-render it.
+Thumbnail: `docs/submission/thumbnail/thumbnail.png` (1280×720, under YouTube's 2 MB limit).
+To change it, edit `docs/submission/thumbnail/thumbnail.html` and ask Claude to re-render it.
 
 ## Screen 1: Details
 
@@ -38,7 +38,7 @@ Source code: https://github.com/SumanthMamidi-MNS/Decision-Ledger
 
 If your final video has different timings, fix the chapter times before publishing. YouTube makes chapters only when the first one is `0:00` and there are at least 3.
 
-**Thumbnail** → Upload file → `docs/thumbnail/thumbnail.png`.
+**Thumbnail** → Upload file → `docs/submission/thumbnail/thumbnail.png`.
 If it says "verify your account", do the phone verification YouTube shows (it allows custom thumbnails), or skip the thumbnail and YouTube picks a frame.
 
 **Playlists** → skip.

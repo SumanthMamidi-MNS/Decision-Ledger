@@ -40,6 +40,13 @@ scripts/
   seed-demo.mjs         creates the demo issues via Jira REST (user's own token)
   eval-set.mjs          40 labelled new issues (conflict / agrees / unrelated)
   eval-lib.mjs, eval.mjs  runs the set through the real service: npm run eval
+docs/
+  project/              PRD, architecture, decisions, phases, build log
+  submission/           demo script, Devpost and YouTube copy, thumbnail
+  screenshots/          gallery images used by the README
+  assets/               README banner (rendered from banner.html)
+  evaluation.md         evaluation method and results
+PRIVACY.md              stays at the root: its URL is registered with Atlassian
 ```
 
 ## Data flow
