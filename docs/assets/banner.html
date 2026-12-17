@@ -7,12 +7,15 @@
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,600;1,9..144,500&family=Inter:wght@500;700&display=block" rel="stylesheet">
 <style>
   * { box-sizing: border-box; margin: 0; padding: 0; }
-  html, body { width: 1280px; height: 340px; overflow: hidden; }
-  body {
+  html, body { width: 1280px; height: 340px; overflow: hidden; background: transparent; }
+  body { padding: 4px; font-family: Inter, "Segoe UI", sans-serif; }
+  .card {
+    position: relative; width: 100%; height: 100%; overflow: hidden;
+    border-radius: 28px; border: 1.5px solid #e3dccb;
     background:
       repeating-linear-gradient(to bottom, transparent 0 39px, rgba(23, 43, 77, .07) 39px 40px),
       linear-gradient(180deg, #fbf8f1 0%, #f4efe3 100%);
-    color: #172b4d; position: relative; font-family: Inter, "Segoe UI", sans-serif;
+    color: #172b4d;
   }
   .margin { position: absolute; left: 96px; top: 0; bottom: 0; width: 2px; background: rgba(222, 53, 11, .35); }
   .wrap { position: absolute; left: 140px; top: 62px; }
@@ -33,6 +36,7 @@
 </style>
 </head>
 <body>
+<div class="card">
   <div class="margin"></div>
   <div class="wrap">
     <div class="kicker">A Jira app · Codegeist 2026</div>
@@ -40,5 +44,6 @@
     <p class="tag">Every decision your team made, kept word-for-word.</p>
   </div>
   <div class="stamp"><div>WORD FOR<b>Verified</b>WORD</div></div>
+</div>
 </body>
 </html>

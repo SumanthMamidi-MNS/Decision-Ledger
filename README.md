@@ -2,22 +2,23 @@
 
 <img src="docs/assets/banner.png" alt="Decision Ledger" width="100%">
 
-**Stop re-arguing settled decisions.**
+### Your team already decided. Decision Ledger makes sure Jira remembers.
 
-A Jira app that remembers what your team already decided, proves it with an exact quote,
-and warns you when new work quietly contradicts it.
+It finds the decisions buried in issue comments, keeps each one as an exact quote,
+and flags new tickets that contradict them before anyone starts work.
 
-[![Codegeist 2026](https://img.shields.io/badge/Codegeist-2026-0052CC)](https://codegeist2026.devpost.com/)
-[![Atlassian Forge](https://img.shields.io/badge/Atlassian-Forge-0052CC?logo=atlassian&logoColor=white)](https://developer.atlassian.com/platform/forge/)
-[![Jira](https://img.shields.io/badge/Jira-app-0052CC?logo=jira&logoColor=white)](#what-it-does)
-[![Rovo agent](https://img.shields.io/badge/Rovo-agent-6554C0)](#how-it-works)
-[![MCP](https://img.shields.io/badge/MCP-tools-555555)](#how-it-works)
-[![Node 24](https://img.shields.io/badge/Node-24-339933?logo=node.js&logoColor=white)](#run-it)
-[![License: MIT](https://img.shields.io/badge/License-MIT-yellow)](LICENSE)
+[![Built for Codegeist 2026](https://img.shields.io/badge/built_for-Codegeist_2026-FFAB00?labelColor=172B4D)](https://codegeist2026.devpost.com/)
+[![Atlassian Forge](https://img.shields.io/badge/Atlassian-Forge-0052CC?logo=atlassian&logoColor=white&labelColor=172B4D)](https://developer.atlassian.com/platform/forge/)
+[![Jira Cloud app](https://img.shields.io/badge/Jira-Cloud_app-2684FF?logo=jira&logoColor=white&labelColor=172B4D)](#what-it-does)
+[![Rovo agent](https://img.shields.io/badge/Rovo-agent-6554C0?labelColor=172B4D)](#how-it-works)
+[![MCP tools](https://img.shields.io/badge/MCP-tools-00A3BF?logo=modelcontextprotocol&logoColor=white&labelColor=172B4D)](#how-it-works)
+[![Tests: 21 passing](https://img.shields.io/badge/tests-21_passing-1F845A?labelColor=172B4D)](#tests-and-measured-quality)
+[![License: MIT](https://img.shields.io/badge/license-MIT-AE4787?labelColor=172B4D)](LICENSE)
 
 </div>
 
-> **Built for the [Atlassian Codegeist 2026](https://codegeist2026.devpost.com/) hackathon**,
+> [!NOTE]
+> Built for the **[Atlassian Codegeist 2026](https://codegeist2026.devpost.com/)** hackathon,
 > theme *Build with context. Ship with confidence.*
 
 ## The problem
